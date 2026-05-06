@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Abd Elmabouds متجر عطور أصلية وفاخرة للرجال والنساء مع طلب مباشر عبر واتساب.">
+  <title>Abd Elmabouds | عطور أصلية بتجربة شراء أسهل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --ink: #151515;
+      --charcoal: #23201d;
+      --soft-black: #0f0f0f;
+      --paper: #fbf7ef;
+      --cream: #f3eadc;
+      --mist: #e7eee8;
+      --sage: #607466;
+      --gold: #c99a2e;
+      --gold-dark: #9f741a;
+      --muted: #756f66;
+      --line: rgba(35, 32, 29, 0.13);
+      --white: #ffffff;
+      --danger: #b74134;
+      --success: #2f7d55;
+      --shadow: 0 22px 60px rgba(15, 15, 15, 0.14);
+      --radius: 8px;
+      --header-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-width: 320px;
+      overflow-x: hidden;
+      font-family: "Cairo", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-height);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(21, 21, 21, 0.92);
+      color: var(--white);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: max-content;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(201, 154, 46, 0.55);
+      border-radius: 50%;
+      color: var(--gold);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .main-nav a {
+      padding-block: 8px;
+      transition: color 0.2s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a:focus-visible {
+      color: var(--gold);
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-button {
+      position: relative;
+      display: inline-grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .icon-button:hover,
+    .icon-button:focus-visible {
+      border-color: rgba(201, 154, 46, 0.7);
+      color: var(--gold);
+      outline: none;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      inset-inline-start: -4px;
+      display: grid;
+      min-width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--soft-black);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - var(--header-height));
+      display: grid;
+      align-items: center;
+      color: var(--white);
+      isolation: isolate;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(12, 12, 12, 0.9), rgba(12, 12, 12, 0.52) 48%, rgba(12, 12, 12, 0.18)),
+        url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 120px;
+      background: linear-gradient(180deg, transparent, var(--paper));
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.55fr);
+      gap: 54px;
+      align-items: center;
+      padding-block: 72px 96px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #ecd8a6;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero h1 {
+      max-width: 780px;
+      font-size: clamp(2.45rem, 6vw, 5.5rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .hero h1 span {
+      color: #f0c66a;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-top: 22px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 12px 22px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .button.primary {
+      background: var(--gold);
+      color: var(--soft-black);
+    }
+
+    .button.primary:hover,
+    .button.primary:focus-visible {
+      background: #e0b24a;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .button.ghost {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .button.ghost:hover,
+    .button.ghost:focus-visible {
+      border-color: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+    }
+
+    .trust-panel {
+      align-self: end;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    .trust-panel img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .trust-list {
+      display: grid;
+      gap: 12px;
+      padding: 20px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.86);
+      font-weight: 700;
+    }
+
+    .trust-item i {
+      color: var(--gold);
+    }
+
+    .section {
+      padding-block: 78px;
+    }
+
+    .section.alt {
+      background: var(--cream);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      max-width: 680px;
+    }
+
+    .section-title span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-dark);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.75rem, 3vw, 2.65rem);
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .section-title p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .service-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 12px 36px rgba(15, 15, 15, 0.06);
+      overflow: hidden;
+      transform: translateY(-42px);
+      margin-bottom: 14px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 92px;
+      padding: 18px;
+      border-inline-start: 1px solid var(--line);
+    }
+
+    .service-item:first-child {
+      border-inline-start: none;
+    }
+
+    .service-item i {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--sage);
+      background: var(--mist);
+      flex: 0 0 auto;
+    }
+
+    .service-item h3 {
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .service-item p {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .shop-tools {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .shop-summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .shop-summary strong {
+      color: var(--ink);
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box i {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 16px;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .search-box input {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 48px 12px 16px;
+      background: var(--white);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: rgba(201, 154, 46, 0.75);
+      box-shadow: 0 0 0 4px rgba(201, 154, 46, 0.12);
+    }
+
+    .select-box {
+      position: relative;
+      min-width: 178px;
+    }
+
+    .select-box select {
+      width: 100%;
+      min-height: 52px;
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 16px 12px 42px;
+      background: var(--white);
+      color: var(--ink);
+      cursor: pointer;
+      outline: none;
+      font-weight: 800;
+    }
+
+    .select-box::after {
+      content: "\f107";
+      position: absolute;
+      top: 50%;
+      inset-inline-end: 16px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      pointer-events: none;
+    }
+
+    .select-box select:focus {
+      border-color: rgba(201, 154, 46, 0.75);
+      box-shadow: 0 0 0 4px rgba(201, 154, 46, 0.12);
+    }
+
+    .filters {
+      display: flex;
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+
+    .filter-btn {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--gold);
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      overflow: hidden;
+      transition: 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-media {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 250px;
+      background: linear-gradient(145deg, #f6efe4, #e6ece6);
+      overflow: hidden;
+    }
+
+    .product-media img {
+      width: min(72%, 230px);
+      height: 220px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      transition: transform 0.25s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      inset-inline-start: 14px;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .quick-btn {
+      position: absolute;
+      bottom: 14px;
+      inset-inline: 14px;
+      min-height: 42px;
+      border: none;
+      border-radius: var(--radius);
+      background: rgba(21, 21, 21, 0.9);
+      color: var(--white);
+      font-weight: 800;
+      cursor: pointer;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: 0.2s ease;
+    }
+
+    .product-card:hover .quick-btn,
+    .quick-btn:focus-visible {
+      transform: translateY(0);
+      opacity: 1;
+      outline: none;
+    }
+
+    .product-body {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+    }
+
+    .product-brand {
+      color: var(--gold-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .product-name {
+      min-height: 54px;
+      font-size: 1.08rem;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .notes {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 10px;
+      color: var(--muted);
+      background: #fbfaf7;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .meta-chip.available {
+      border-color: rgba(47, 125, 85, 0.26);
+      color: var(--success);
+      background: rgba(47, 125, 85, 0.08);
+    }
+
+    .rating {
+      color: var(--gold-dark);
+      font-size: 0.9rem;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .product-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .price {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .old-price {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-decoration: line-through;
+      font-weight: 700;
+    }
+
+    .add-btn {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: none;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--soft-black);
+      cursor: pointer;
+      transition: 0.2s ease;
+      flex: 0 0 auto;
+    }
+
+    .add-btn:hover,
+    .add-btn:focus-visible {
+      background: var(--ink);
+      color: var(--white);
+      outline: none;
+    }
+
+    .whatsapp-btn {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(47, 125, 85, 0.24);
+      border-radius: 50%;
+      background: rgba(47, 125, 85, 0.1);
+      color: var(--success);
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .whatsapp-btn:hover,
+    .whatsapp-btn:focus-visible {
+      background: var(--success);
+      color: var(--white);
+      outline: none;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 42px 20px;
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 0.9fr;
+      gap: 18px;
+    }
+
+    .category-tile {
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: end;
+      padding: 24px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      color: var(--white);
+      isolation: isolate;
+      background: var(--ink);
+    }
+
+    .category-tile:first-child {
+      grid-row: span 2;
+      min-height: 500px;
+    }
+
+    .category-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      transition: transform 0.35s ease;
+    }
+
+    .category-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(0, 0, 0, 0.74));
+      z-index: -1;
+    }
+
+    .category-tile:hover img {
+      transform: scale(1.05);
+    }
+
+    .category-tile h3 {
+      font-size: 1.55rem;
+      line-height: 1.3;
+    }
+
+    .category-tile p {
+      max-width: 360px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 6px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .about-copy {
+      display: grid;
+      gap: 18px;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      line-height: 1.25;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--white);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold-dark);
+      font-size: 1.75rem;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .review {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: var(--white);
+    }
+
+    .review .stars {
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    .review p {
+      color: var(--muted);
+    }
+
+    .review strong {
+      display: block;
+      margin-top: 16px;
+    }
+
+    .contact-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      border-radius: var(--radius);
+      padding: 34px;
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .contact-band p {
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 8px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    .contact-actions .button.ghost {
+      background: transparent;
+    }
+
+    .site-footer {
+      padding-block: 34px;
+      background: var(--soft-black);
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .socials a {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 50%;
+      color: var(--white);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      left: auto;
+      z-index: 90;
+      width: min(420px, 100%);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--paper);
+      transform: translateX(105%);
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .cart-drawer.active {
+      transform: translateX(0);
+    }
+
+    .drawer-head,
+    .drawer-foot {
+      padding: 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h2 {
+      font-size: 1.35rem;
+    }
+
+    .close-button {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .cart-items {
+      overflow: auto;
+      padding: 18px;
+    }
+
+    .cart-empty {
+      display: grid;
+      min-height: 260px;
+      place-items: center;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .cart-item img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: var(--radius);
+      background: var(--cream);
+    }
+
+    .cart-item h3 {
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+
+    .cart-item p {
+      color: var(--gold-dark);
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .qty-row button {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .qty-row .remove {
+      margin-inline-start: auto;
+      color: var(--danger);
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--line);
+      border-bottom: none;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .drawer-foot .button {
+      width: 100%;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 50% auto auto 50%;
+      z-index: 100;
+      width: min(860px, calc(100% - 28px));
+      max-height: min(760px, calc(100svh - 28px));
+      overflow: auto;
+      border-radius: var(--radius);
+      background: var(--white);
+      transform: translate(-50%, -50%) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1fr;
+    }
+
+    .modal-media {
+      display: grid;
+      place-items: center;
+      min-height: 430px;
+      padding: 28px;
+      background: linear-gradient(145deg, #f6efe4, #e7eee8);
+    }
+
+    .modal-media img {
+      width: min(78%, 300px);
+      height: 340px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .modal-info {
+      padding: 28px;
+    }
+
+    .modal-info .close-button {
+      margin-inline-start: auto;
+      margin-bottom: 12px;
+    }
+
+    .modal-info h2 {
+      margin-block: 8px 12px;
+      font-size: 1.7rem;
+      line-height: 1.35;
+    }
+
+    .modal-info p {
+      color: var(--muted);
+      margin-block: 14px;
+    }
+
+    .modal-price {
+      color: var(--gold-dark);
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-start: 20px;
+      z-index: 120;
+      max-width: min(360px, calc(100% - 40px));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: var(--shadow);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-nav {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .main-nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-grid;
+      }
+
+      .mobile-nav {
+        position: fixed;
+        top: var(--header-height);
+        inset-inline: 0;
+        z-index: 45;
+        display: grid;
+        gap: 2px;
+        padding: 12px 16px 18px;
+        background: rgba(21, 21, 21, 0.98);
+        color: var(--white);
+        transform: translateY(-120%);
+        transition: transform 0.22s ease;
+      }
+
+      .mobile-nav.active {
+        transform: translateY(0);
+      }
+
+      .mobile-nav a {
+        padding: 12px;
+        border-radius: var(--radius);
+        color: rgba(255, 255, 255, 0.86);
+        font-weight: 800;
+      }
+
+      .mobile-nav a:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-band {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-panel {
+        max-width: 520px;
+      }
+
+      .service-strip,
+      .products-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .categories-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .category-tile:first-child {
+        grid-row: auto;
+        grid-column: 1 / -1;
+        min-height: 380px;
+      }
+
+      .contact-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      :root {
+        --header-height: 66px;
+      }
+
+      .container {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .brand {
+        font-size: 1.04rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .icon-button {
+        width: 40px;
+        height: 40px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-grid {
+        padding-block: 54px 74px;
+        gap: 32px;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+
+      .trust-panel {
+        display: none;
+      }
+
+      .section {
+        padding-block: 54px;
+      }
+
+      .section-head,
+      .shop-tools {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+      }
+
+      .filter-btn {
+        flex: 0 0 auto;
+      }
+
+      .service-strip,
+      .products-grid,
+      .categories-grid,
+      .reviews-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .service-strip {
+        transform: none;
+        margin-block: 18px 0;
+      }
+
+      .service-item,
+      .service-item:first-child {
+        border-inline-start: none;
+        border-top: 1px solid var(--line);
+      }
+
+      .service-item:first-child {
+        border-top: none;
+      }
+
+      .category-tile,
+      .category-tile:first-child {
+        min-height: 300px;
+      }
+
+      .product-media {
+        min-height: 230px;
+      }
+
+      .quick-btn {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .modal-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-media {
+        min-height: 300px;
+      }
+
+      .modal-media img {
+        height: 250px;
+      }
+
+      .contact-band {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Abd Elmabouds">
+        <span class="brand-mark"><i class="fa-solid fa-spray-can-sparkles"></i></span>
+        <span>Abd Elmabouds</span>
+      </a>
+
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="#products">العطور</a>
+        <a href="#categories">التصنيفات</a>
+        <a href="#about">عن المتجر</a>
+        <a href="#reviews">آراء العملاء</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" type="button" onclick="toggleCart()" aria-label="فتح السلة">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" onclick="toggleMenu()" aria-label="فتح القائمة">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الموبايل">
+    <a href="#products" onclick="toggleMenu(false)">العطور</a>
+    <a href="#categories" onclick="toggleMenu(false)">التصنيفات</a>
+    <a href="#about" onclick="toggleMenu(false)">عن المتجر</a>
+    <a href="#reviews" onclick="toggleMenu(false)">آراء العملاء</a>
+    <a href="#contact" onclick="toggleMenu(false)">تواصل</a>
+  </nav>
+
+  <main id="top">
+    <section class="hero" aria-label="واجهة Abd Elmabouds">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">عطور أصلية مختارة بعناية</span>
+          <h1>اختار عطرك بثقة <span>واطلبه في دقائق</span></h1>
+          <p class="hero-copy">تجربة شراء أبسط لعطور رجالي، نسائي ويونيسكس. شوف التفاصيل، قارن الروائح، ضيف للسلة، وابعت الطلب مباشرة على واتساب.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#products"><i class="fa-solid fa-magnifying-glass"></i> تصفح العطور</a>
+            <a class="button ghost" href="https://wa.me/201282199389" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> اسأل عن عطر</a>
+          </div>
+        </div>
+
+        <aside class="trust-panel" aria-label="مميزات سريعة">
+          <img src="https://images.unsplash.com/photo-1619994403073-2cec844b8e63?auto=format&fit=crop&w=900&q=85" alt="زجاجات عطر فاخرة">
+          <div class="trust-list">
+            <div class="trust-item"><i class="fa-solid fa-certificate"></i> ضمان أصالة على كل منتج</div>
+            <div class="trust-item"><i class="fa-solid fa-truck-fast"></i> توصيل داخل مصر حسب منطقتك</div>
+            <div class="trust-item"><i class="fa-solid fa-headset"></i> ترشيح عطر مناسب لذوقك</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="service-strip" aria-label="خدمات المتجر">
+        <div class="service-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <h3>منتجات أصلية</h3>
+            <p>اختيارات موثوقة ومراجعة قبل البيع.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <i class="fa-solid fa-comments"></i>
+          <div>
+            <h3>طلب عبر واتساب</h3>
+            <p>الطلب يوصل كامل بالتفاصيل والسعر.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <i class="fa-solid fa-gift"></i>
+          <div>
+            <h3>هدايا أنيقة</h3>
+            <p>ترشيحات مناسبة للمناسبات المختلفة.</p>
+          </div>
+        </div>
+        <div class="service-item">
+          <i class="fa-solid fa-repeat"></i>
+          <div>
+            <h3>متابعة بعد البيع</h3>
+            <p>نساعدك لو محتاج تغيير أو استفسار.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <span>المجموعة المختارة</span>
+            <h2>عطور سهلة التصفح، واضحة السعر، وجاهزة للطلب</h2>
+            <p>استخدم البحث أو الفلاتر للوصول للعطر المناسب بسرعة.</p>
+          </div>
+        </div>
+
+        <div class="shop-tools">
+          <label class="search-box" for="searchInput">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="searchInput" type="search" placeholder="ابحث باسم العطر أو البراند..." oninput="renderProducts()">
+          </label>
+
+          <label class="select-box" for="sortSelect">
+            <select id="sortSelect" aria-label="ترتيب المنتجات" onchange="renderProducts()">
+              <option value="featured">الأكثر ترشيحًا</option>
+              <option value="price-low">السعر: من الأقل</option>
+              <option value="price-high">السعر: من الأعلى</option>
+              <option value="rating">الأعلى تقييمًا</option>
+            </select>
+          </label>
+
+          <div class="shop-summary" aria-live="polite">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+            <span><strong id="productsCount">0</strong> عطر متاح</span>
+          </div>
+
+          <div class="filters" aria-label="فلترة المنتجات">
+            <button class="filter-btn active" type="button" data-filter="all" onclick="setFilter('all')">الكل</button>
+            <button class="filter-btn" type="button" data-filter="men" onclick="setFilter('men')">رجالي</button>
+            <button class="filter-btn" type="button" data-filter="women" onclick="setFilter('women')">نسائي</button>
+            <button class="filter-btn" type="button" data-filter="unisex" onclick="setFilter('unisex')">يونيسكس</button>
+            <button class="filter-btn" type="button" data-filter="sale" onclick="setFilter('sale')">عروض</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <span>اختار حسب المناسبة</span>
+            <h2>تصنيفات تساعد العميل يقرر أسرع</h2>
+          </div>
+        </div>
+
+        <div class="categories-grid">
+          <a class="category-tile" href="#products" onclick="setFilter('men')">
+            <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=1200&q=85" alt="عطور رجالي">
+            <div>
+              <h3>عطور رجالي</h3>
+              <p>روائح خشبية، جلدية، وتوابل دافئة للحضور القوي.</p>
+            </div>
+          </a>
+          <a class="category-tile" href="#products" onclick="setFilter('women')">
+            <img src="https://images.unsplash.com/photo-1616949755610-8c9bbc08f138?auto=format&fit=crop&w=900&q=85" alt="عطور نسائي">
+            <div>
+              <h3>عطور نسائي</h3>
+              <p>زهور، فانيليا، ونغمات ناعمة للذوق الراقي.</p>
+            </div>
+          </a>
+          <a class="category-tile" href="#products" onclick="setFilter('unisex')">
+            <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=900&q=85" alt="عطور يونيسكس">
+            <div>
+              <h3>يونيسكس</h3>
+              <p>اختيارات مرنة تناسب أكثر من ذوق وموسم.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1600612253971-422e7f7faeb6?auto=format&fit=crop&w=1000&q=85" alt="تجهيز عطور فاخرة">
+        </div>
+        <div class="about-copy">
+          <div class="section-title">
+            <span>Abd Elmabouds</span>
+            <h2>متجر معمول ليخلّي قرار الشراء أوضح وأريح</h2>
+          </div>
+          <p>بدل ما العميل يضيع بين صور وأسعار غير واضحة، الصفحة بتعرض كل عطر بصورة مرتبة، مكونات مختصرة، تقييم، وسعر نهائي. السلة تجمع الطلب وتبعت تفاصيله مباشرة على واتساب لتأكيد التوفر والتوصيل.</p>
+          <p>الهدف إن العميل يحس بالثقة من أول ثانية: شكل راق، نصوص مفهومة، أزرار واضحة، وتجربة مناسبة للموبايل.</p>
+          <div class="stats">
+            <div class="stat"><strong>+120</strong><span>طلب مكتمل</span></div>
+            <div class="stat"><strong>24h</strong><span>متابعة سريعة</span></div>
+            <div class="stat"><strong>100%</strong><span>تركيز على الأصالة</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <span>آراء العملاء</span>
+            <h2>ثقة أكبر قبل إتمام الطلب</h2>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>التجربة كانت سهلة جدًا، ضفت العطر للسلة والطلب اتبعت على واتساب بكل التفاصيل.</p>
+            <strong>أحمد سمير</strong>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>الترشيح كان مناسب لذوقي، والعطر وصل بتغليف محترم وسعر واضح.</p>
+            <strong>منة خالد</strong>
+          </article>
+          <article class="review">
+            <div class="stars">★★★★☆</div>
+            <p>حبيت إن كل عطر عليه المكونات والسعر، ده خلاني أقرر أسرع.</p>
+            <strong>كريم فتحي</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-band">
+          <div>
+            <h2>محتاج ترشيح عطر يناسبك؟</h2>
+            <p>ابعت لنا ذوقك، المناسبة، والميزانية، ونرشح لك اختيارات مناسبة.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button primary" href="https://wa.me/201282199389" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> تواصل واتساب</a>
+            <a class="button ghost" href="tel:+201282199389"><i class="fa-solid fa-phone"></i> اتصال مباشر</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Abd Elmabouds. كل الحقوق محفوظة.</p>
+      <div class="socials" aria-label="روابط التواصل">
+        <a href="https://wa.me/201282199389" target="_blank" rel="noopener" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="إنستجرام"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="pageOverlay" onclick="closeAll()"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+    <div class="drawer-head">
+      <h2>سلة المشتريات</h2>
+      <button class="close-button" type="button" onclick="toggleCart(false)" aria-label="إغلاق السلة"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-foot" id="cartFoot">
+      <div class="total-row">
+        <span>الإجمالي</span>
+        <strong id="cartTotal">0 ج.م</strong>
+      </div>
+      <button class="button primary" type="button" onclick="checkout()"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب على واتساب</button>
+    </div>
+  </aside>
+
+  <section class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج">
+    <div class="modal-grid" id="modalContent"></div>
+  </section>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastText">تمت الإضافة للسلة</span>
+  </div>
+
+  <script>
+    const whatsappPhone = "201282199389";
+    function getProductImage(product) {
+      return product.image || product.fallbackImage || "";
+    }
+    const products = [
+      {
+        id: 1,
+        name: "ديور سوفاج أو دو بارفان",
+        brand: "Dior",
+        price: 6400,
+        oldPrice: 7200,
+        category: "men",
+        badge: "الأكثر طلبًا",
+        rating: 5,
+        size: "100 مل",
+        mood: "مسائي",
+        stock: "متوفر",
+        notes: "برغموت، فلفل، لافندر، أمبروكسان",
+        description: "عطر رجالي قوي ومنعش بثبات ممتاز، مناسب للمساء والخروج الرسمي.",
+        image: "https://www.sephora.com/productimages/sku/s2038131-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s2038123-main-zoom.jpg"
+      },
+      {
+        id: 2,
+        name: "شانيل كوكو مادموازيل",
+        brand: "Chanel",
+        price: 7600,
+        oldPrice: 0,
+        category: "women",
+        badge: "فاخر",
+        rating: 5,
+        size: "100 مل",
+        mood: "هدايا",
+        stock: "متوفر",
+        notes: "برتقال، ورد، باتشولي، فانيليا",
+        description: "اختيار أنثوي راق يجمع بين النعومة والحضور، مناسب للهدايا والمناسبات.",
+        image: "https://www.sephora.com/productimages/sku/s513176-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s513168-main-zoom.jpg"
+      },
+      {
+        id: 3,
+        name: "توم فورد عود وود",
+        brand: "Tom Ford",
+        price: 9800,
+        oldPrice: 10800,
+        category: "unisex",
+        badge: "عرض محدود",
+        rating: 5,
+        size: "50 مل",
+        mood: "شرقي",
+        stock: "قطعة أخيرة",
+        notes: "عود، خشب صندل، فلفل، فانيليا",
+        description: "عطر يونيسكس خشبي هادئ وفخم، مناسب لمحبي الروائح الشرقية النظيفة.",
+        image: "https://www.sephora.com/productimages/sku/s1565902-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s1565910-main-zoom.jpg"
+      },
+      {
+        id: 4,
+        name: "باكو رابان وان مليون",
+        brand: "Paco Rabanne",
+        price: 5200,
+        oldPrice: 5900,
+        category: "men",
+        badge: "خصم",
+        rating: 4,
+        size: "100 مل",
+        mood: "سهرات",
+        stock: "متوفر",
+        notes: "قرفة، عنبر، جلد، نعناع",
+        description: "عطر دافئ وجذاب بطابع شبابي، مناسب للسهرات والأجواء الباردة.",
+        image: "https://www.sephora.com/productimages/sku/s1200781-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s1200773-main-zoom.jpg"
+      },
+      {
+        id: 5,
+        name: "لانكوم لا في إي بيل",
+        brand: "Lancome",
+        price: 5500,
+        oldPrice: 6200,
+        category: "women",
+        badge: "هدية مثالية",
+        rating: 5,
+        size: "75 مل",
+        mood: "يومي",
+        stock: "متوفر",
+        notes: "كمثرى، ياسمين، باتشولي، برالين",
+        description: "رائحة حلوة وناعمة بثبات واضح، اختيار محبوب للهدايا والاستخدام اليومي.",
+        image: "https://www.sephora.com/productimages/sku/s1460005-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s1459981-main-zoom.jpg"
+      },
+      {
+        id: 6,
+        name: "جيفنشي جنتلمان ريزيرف",
+        brand: "Givenchy",
+        price: 6100,
+        oldPrice: 0,
+        category: "men",
+        badge: "جديد",
+        rating: 4,
+        size: "100 مل",
+        mood: "شتوي",
+        stock: "متوفر",
+        notes: "ويسكي، كستناء، بنزوين، أخشاب",
+        description: "عطر رجالي أنيق بدفء واضح، مناسب للشتاء والمناسبات الخاصة.",
+        image: "https://www.sephora.com/productimages/sku/s2546281-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s2546273-main-zoom.jpg"
+      },
+      {
+        id: 7,
+        name: "مايسون فرانسيس كركديان باكارات روج",
+        brand: "MFK",
+        price: 12500,
+        oldPrice: 0,
+        category: "unisex",
+        badge: "نخبوي",
+        rating: 5,
+        size: "70 مل",
+        mood: "مميز",
+        stock: "حسب التوفر",
+        notes: "زعفران، ياسمين، عنبر، أرز",
+        description: "عطر مميز وفخم جدًا، رائحته واضحة ومناسبة لمحبي البصمة الخاصة.",
+        image: "https://www.baccarat.com/dw/image/v2/BBLJ_PRD/on/demandware.static/-/Sites-baccarat-master-products/default/dw0fb95fb1/packshot/2810839_grey_001.jpg?q=100&sw=800",
+        fallbackImage: "https://www.baccarat.com/dw/image/v2/BBLJ_PRD/on/demandware.static/-/Sites-baccarat-master-products/default/dw0fb95fb1/packshot/2810839_grey_001.jpg?q=100&sw=500"
+      },
+      {
+        id: 8,
+        name: "كارولينا هيريرا جود جيرل",
+        brand: "Carolina Herrera",
+        price: 6900,
+        oldPrice: 7400,
+        category: "women",
+        badge: "عرض",
+        rating: 5,
+        size: "80 مل",
+        mood: "مسائي",
+        stock: "متوفر",
+        notes: "لوز، ياسمين، تونكا، كاكاو",
+        description: "رائحة أنثوية جريئة وحلوة، مناسبة للمساء والهدايا الفاخرة.",
+        image: "https://www.sephora.com/productimages/sku/s1967124-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s1960707-main-zoom.jpg"
+      },
+      {
+        id: 9,
+        name: "هوجو بوس بوتلد",
+        brand: "Hugo Boss",
+        price: 4300,
+        oldPrice: 4900,
+        category: "men",
+        badge: "يومي",
+        rating: 4,
+        size: "100 مل",
+        mood: "كلاسيكي",
+        stock: "متوفر",
+        notes: "تفاح، قرفة، قرنفل، خشب الصندل",
+        description: "عطر رجالي عملي ودافئ، مناسب للمكتب والاستخدام اليومي برائحة نظيفة ومحبوبة.",
+        image: "https://images.hugoboss.com/is/image/boss/hbna58000026_999_200?%24large%24=&align=1%2C1&fit=crop%2C1&lastModified=1777624429000",
+        fallbackImage: "https://images.hugoboss.com/is/image/boss/hbna58000026_999_250?%24large%24=&align=1%2C1&fit=crop%2C1&lastModified=1777624429000"
+      },
+      {
+        id: 10,
+        name: "أرماني أكوا دي جيو بروفوندو",
+        brand: "Giorgio Armani",
+        price: 6100,
+        oldPrice: 6800,
+        category: "men",
+        badge: "منعش",
+        rating: 5,
+        size: "75 مل",
+        mood: "صيفي",
+        stock: "متوفر",
+        notes: "نوتات بحرية، برغموت، روزماري، باتشولي",
+        description: "عطر بحري منعش وثابت، مناسب للنهار والطقس الحار ومحبي الروائح النظيفة.",
+        image: "https://www.sephora.com/productimages/sku/s2319259-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s2319275-main-zoom.jpg"
+      },
+      {
+        id: 11,
+        name: "فرزاتشي ديلان بلو",
+        brand: "Versace",
+        price: 4700,
+        oldPrice: 5200,
+        category: "men",
+        badge: "عرض",
+        rating: 4,
+        size: "100 مل",
+        mood: "سهرات",
+        stock: "متوفر",
+        notes: "برغموت، فلفل أسود، بخور، حبوب التونكا",
+        description: "عطر رجالي جذاب بطابع حمضي خشبي، مناسب للخروج والسهرات الخفيفة.",
+        image: "https://www.versace.com/dw/image/v2/BGWN_PRD/on/demandware.static/-/Sites-ver-master-catalog/default/dwd03204d2/original/90_R721010-R100MLS_RNUL_20_DylanBluePourHommeEDT100ml--Versace-online-store_2_1.jpg?q=85&strip=true&sw=850",
+        fallbackImage: ""
+      },
+      {
+        id: 12,
+        name: "دولتشي آند غابانا لايت بلو",
+        brand: "Dolce & Gabbana",
+        price: 5200,
+        oldPrice: 5800,
+        category: "women",
+        badge: "صيفي",
+        rating: 4,
+        size: "100 مل",
+        mood: "منعش",
+        stock: "متوفر",
+        notes: "ليمون صقلي، تفاح، ياسمين، أخشاب الأرز",
+        description: "عطر نسائي خفيف ومنعش برائحة حمضية ناعمة، اختيار ممتاز للصيف والنهار.",
+        image: "https://www.sephora.com/productimages/sku/s2863280-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s2863298-main-zoom.jpg"
+      },
+      {
+        id: 13,
+        name: "إيف سان لوران ليبر",
+        brand: "Yves Saint Laurent",
+        price: 6900,
+        oldPrice: 7600,
+        category: "women",
+        badge: "فاخر",
+        rating: 5,
+        size: "90 مل",
+        mood: "مسائي",
+        stock: "متوفر",
+        notes: "لافندر، زهر البرتقال، ياسمين، فانيليا",
+        description: "عطر أنثوي فاخر يجمع اللافندر والفانيليا ببصمة قوية مناسبة للمساء.",
+        image: "https://www.sephora.com/productimages/sku/s2371888-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s2249738-main-zoom.jpg"
+      },
+      {
+        id: 14,
+        name: "بربري هير",
+        brand: "Burberry",
+        price: 5600,
+        oldPrice: 6200,
+        category: "women",
+        badge: "هدية",
+        rating: 5,
+        size: "100 مل",
+        mood: "حلو",
+        stock: "متوفر",
+        notes: "فراولة، توت، ياسمين، مسك، فانيليا",
+        description: "رائحة فاكهية أنثوية ناعمة بثبات جميل، مناسبة للهدايا والاستخدام اليومي.",
+        image: "https://www.sephora.com/productimages/sku/s2160687-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s2160455-main-zoom.jpg"
+      },
+      {
+        id: 15,
+        name: "موغلر ألين",
+        brand: "Mugler",
+        price: 6400,
+        oldPrice: 0,
+        category: "women",
+        badge: "مميز",
+        rating: 4,
+        size: "90 مل",
+        mood: "شرقي",
+        stock: "متوفر",
+        notes: "ياسمين سامباك، أخشاب الكشمير، عنبر أبيض",
+        description: "عطر أنثوي شرقي واضح وقوي، مناسب لمحبات الروائح المختلفة والثابتة.",
+        image: "https://www.sephora.com/productimages/sku/s1448026-main-zoom.jpg",
+        fallbackImage: "https://www.mugler.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-mugler-master-catalog/default/dw7d8f96b2/Fragrance/Alien/3439600056914/3439600056914_Alien_Eau_de_Parfum_90ml.jpg?sw=900&sh=900&sm=fit"
+      },
+      {
+        id: 16,
+        name: "غوتشي بلوم أو دو بارفان",
+        brand: "Gucci",
+        price: 5900,
+        oldPrice: 6400,
+        category: "women",
+        badge: "زهري",
+        rating: 4,
+        size: "100 مل",
+        mood: "يومي",
+        stock: "متوفر",
+        notes: "مسك الروم، ياسمين، رانجون كريبر، زهور بيضاء",
+        description: "رائحة زهرية واضحة وناعمة، مناسبة لمحبات العطور الأنثوية الكلاسيكية.",
+        image: "https://www.sephora.com/productimages/sku/s1964857-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s1964840-main-zoom.jpg"
+      },
+      {
+        id: 17,
+        name: "جو مالون وود سيج آند سي سولت",
+        brand: "Jo Malone London",
+        price: 6200,
+        oldPrice: 0,
+        category: "unisex",
+        badge: "منعش",
+        rating: 4,
+        size: "100 مل",
+        mood: "صيفي",
+        stock: "متوفر",
+        notes: "ملح البحر، مريمية، جريب فروت، أمبريت",
+        description: "رائحة نظيفة ومنعشة بطابع بحري هادئ، مناسبة للاستخدام اليومي والطقس الحار.",
+        image: "https://www.sephora.com/productimages/sku/s2678001-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s2678019-main-zoom.jpg"
+      },
+      {
+        id: 18,
+        name: "كريد أفينتوس",
+        brand: "Creed",
+        price: 14500,
+        oldPrice: 0,
+        category: "unisex",
+        badge: "نخبوي",
+        rating: 5,
+        size: "100 مل",
+        mood: "مميز",
+        stock: "حسب التوفر",
+        notes: "أناناس، برغموت، بتولا، مسك، طحلب البلوط",
+        description: "عطر فاخر ببصمة فاكهية خشبية قوية، مناسب لمن يحب الرائحة المميزة والواضحة.",
+        image: "https://creedboutique.com/cdn/shop/files/Aventus-30ml-new.jpg?v=1764096235&width=1500",
+        fallbackImage: ""
+      },
+      {
+        id: 19,
+        name: "أمواج إنترلود مان",
+        brand: "Amouage",
+        price: 13500,
+        oldPrice: 0,
+        category: "men",
+        badge: "نخبوي",
+        rating: 5,
+        size: "100 مل",
+        mood: "شرقي",
+        stock: "حسب التوفر",
+        notes: "بخور، أوريغانو، عنبر، جلد، عود",
+        description: "عطر رجالي شرقي كثيف وفخم، مناسب لمحبي الروائح القوية ذات الحضور العالي.",
+        image: "https://amouage.com/cdn/shop/files/INTERLUDE_MAN_100_ML.jpg?v=1758794506&width=1946",
+        fallbackImage: ""
+      },
+      {
+        id: 20,
+        name: "بارفانز دي مارلي ديلينا",
+        brand: "Parfums de Marly",
+        price: 12800,
+        oldPrice: 0,
+        category: "women",
+        badge: "فاخر",
+        rating: 5,
+        size: "75 مل",
+        mood: "هدايا",
+        stock: "قطعة أخيرة",
+        notes: "ليتشي، ورد تركي، راوند، فانيليا، مسك",
+        description: "عطر نسائي فاخر وناعم ببصمة وردية فاكهية، مناسب جداً للهدايا والمناسبات.",
+        image: "https://us.parfums-de-marly.com/cdn/shop/files/DELINA-PERFUME-75-PACK1-1X1_CENTERED_1.png?v=1758898607&width=900",
+        fallbackImage: ""
+      },
+      {
+        id: 21,
+        name: "جان بول غوتييه الترا ميل",
+        brand: "Jean Paul Gaultier",
+        price: 6400,
+        oldPrice: 7100,
+        category: "men",
+        badge: "جذاب",
+        rating: 5,
+        size: "125 مل",
+        mood: "سهرات",
+        stock: "متوفر",
+        notes: "كمثرى، نعناع، لافندر أسود، فانيليا خشبية",
+        description: "عطر رجالي حلو وقوي بطابع شبابي واضح، مناسب للسهرات والطقس البارد.",
+        image: "https://shop.simon.com/cdn/shop/files/b85a7f96eabc405e97231f451d2a7c28.jpg?v=1774028419",
+        fallbackImage: "https://marionnaud.ma/cdn/shop/products/SJP-7133_65119981_JPG-LMU-EDT-125ML-RPK-2017_1.jpg?v=1719567919"
+      },
+      {
+        id: 22,
+        name: "جان بول غوتييه ليمال إليكسير",
+        brand: "Jean Paul Gaultier",
+        price: 7600,
+        oldPrice: 8400,
+        category: "men",
+        badge: "إليكسير",
+        rating: 5,
+        size: "125 مل",
+        mood: "شتوي",
+        stock: "متوفر",
+        notes: "لافندر، نعناع، تونكا، بنزوين، فانيليا",
+        description: "عطر رجالي دافئ وكثيف بحضور قوي، مناسب للمساء والمناسبات الخاصة.",
+        image: "https://media.ulta.com/i/ulta/2616350?w=900&h=900&fmt=auto",
+        fallbackImage: "https://media.ulta.com/i/ulta/2652310?w=900&h=900&fmt=auto"
+      },
+      {
+        id: 23,
+        name: "أرماني سترونجر ويذ يو",
+        brand: "Emporio Armani",
+        price: 6100,
+        oldPrice: 6800,
+        category: "men",
+        badge: "دافئ",
+        rating: 5,
+        size: "100 مل",
+        mood: "شتوي",
+        stock: "متوفر",
+        notes: "هيل، فلفل وردي، كستناء، فانيليا، أخشاب",
+        description: "عطر رجالي حلو ودافئ بطابع جذاب، مناسب للشتاء والخروج الليلي.",
+        image: "https://assets-cf.armani.com/image/upload/f_auto%2Cq_auto%3Abest%2Car_4%3A5%2Cw_1350%2Cc_fill/L5617100_NLP_100ML_F_FW2025.jpg",
+        fallbackImage: "https://assets-cf.armani.com/image/upload/f_auto%2Cq_auto%3Abest%2Car_4%3A5%2Cw_1350%2Cc_fill/L5617100_NLP_100ML_B_FW2025.jpg"
+      },
+      {
+        id: 24,
+        name: "شانيل بلو دي شانيل أو دو بارفان",
+        brand: "Chanel",
+        price: 8900,
+        oldPrice: 0,
+        category: "men",
+        badge: "كلاسيكي",
+        rating: 5,
+        size: "100 مل",
+        mood: "رسمي",
+        stock: "متوفر",
+        notes: "حمضيات، زنجبيل، بخور، أرز، خشب الصندل",
+        description: "عطر رجالي أنيق ومتوازن برائحة خشبية عطرية، مناسب للعمل والمناسبات الرسمية.",
+        image: "https://www.sephora.com/productimages/sku/s1695972-main-zoom.jpg",
+        fallbackImage: "https://www.sephora.com/productimages/sku/s1795509-main-zoom.jpg"
+      }
+    ];
+
+    let activeFilter = "all";
+    let cart = [];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      cart = loadCart();
+      renderProducts();
+      updateCart();
+    });
+
+    function loadCart() {
+      try {
+        return JSON.parse(localStorage.getItem("abdElmaboudsCart")) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem("abdElmaboudsCart", JSON.stringify(cart));
+    }
+
+    function formatPrice(value) {
+      return `${value.toLocaleString("ar-EG")} ج.م`;
+    }
+
+    function stars(rating) {
+      return "★".repeat(rating) + "☆".repeat(5 - rating);
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach((button) => {
+        button.classList.toggle("active", button.dataset.filter === filter);
+      });
+      renderProducts();
+    }
+
+    function productMatches(product, term) {
+      const haystack = `${product.name} ${product.brand} ${product.notes} ${product.description} ${product.mood}`.toLowerCase();
+      return haystack.includes(term.toLowerCase().trim());
+    }
+
+    function useProductFallback(image, productId) {
+      const product = products.find((item) => item.id === productId);
+      if (!product || image.dataset.fallbackTried === "true") {
+        image.onerror = null;
+        image.style.display = "none";
+        image.alt = product ? `${product.name} - الصورة غير متاحة حاليا` : "الصورة غير متاحة حاليا";
+        return;
+      }
+      image.dataset.fallbackTried = "true";
+      if (product.fallbackImage && product.fallbackImage !== product.image) {
+        image.src = product.fallbackImage;
+      } else {
+        image.style.display = "none";
+      }
+    }
+    function sortProducts(list) {
+      const sortValue = document.getElementById("sortSelect")?.value || "featured";
+      const sorted = [...list];
+      if (sortValue === "price-low") return sorted.sort((a, b) => a.price - b.price);
+      if (sortValue === "price-high") return sorted.sort((a, b) => b.price - a.price);
+      if (sortValue === "rating") return sorted.sort((a, b) => b.rating - a.rating || a.price - b.price);
+      return sorted.sort((a, b) => b.rating - a.rating || (b.oldPrice > 0) - (a.oldPrice > 0));
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const term = document.getElementById("searchInput")?.value || "";
+      let list = products.filter((product) => {
+        if (activeFilter === "sale") return product.oldPrice > 0;
+        if (activeFilter === "all") return true;
+        return product.category === activeFilter;
+      });
+
+      if (term.trim()) {
+        list = list.filter((product) => productMatches(product, term));
+      }
+
+      list = sortProducts(list);
+      document.getElementById("productsCount").textContent = list.length;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-state">لا توجد منتجات مطابقة للبحث الحالي.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((product) => `
+        <article class="product-card">
+          <div class="product-media">
+            ${product.badge ? `<span class="badge">${product.badge}</span>` : ""}
+            <img src="${getProductImage(product)}" alt="${product.name}" loading="lazy" referrerpolicy="no-referrer" onerror="useProductFallback(this, ${product.id})">
+            <button class="quick-btn" type="button" onclick="openProduct(${product.id})">عرض التفاصيل</button>
+          </div>
+          <div class="product-body">
+            <div>
+              <div class="product-brand">${product.brand}</div>
+              <h3 class="product-name">${product.name}</h3>
+            </div>
+            <p class="notes">${product.notes}</p>
+            <div class="product-meta">
+              <span class="meta-chip"><i class="fa-solid fa-bottle-droplet"></i>${product.size}</span>
+              <span class="meta-chip"><i class="fa-solid fa-wand-magic-sparkles"></i>${product.mood}</span>
+              <span class="meta-chip available"><i class="fa-solid fa-check"></i>${product.stock}</span>
+            </div>
+            <div class="rating" aria-label="التقييم ${product.rating} من 5">${stars(product.rating)}</div>
+            <div class="product-footer">
+              <div class="price">
+                ${product.oldPrice ? `<span class="old-price">${formatPrice(product.oldPrice)}</span>` : ""}
+                ${formatPrice(product.price)}
+              </div>
+              <div class="product-actions">
+                <button class="whatsapp-btn" type="button" onclick="sendProductInquiry(${product.id})" aria-label="اسأل عن ${product.name} على واتساب">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </button>
+                <button class="add-btn" type="button" onclick="addToCart(${product.id})" aria-label="إضافة ${product.name} للسلة">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openProduct(id) {
+      const product = products.find((item) => item.id === id);
+      if (!product) return;
+
+      document.getElementById("modalContent").innerHTML = `
+        <div class="modal-media">
+          <img src="${getProductImage(product)}" alt="${product.name}" referrerpolicy="no-referrer" onerror="useProductFallback(this, ${product.id})">
+        </div>
+        <div class="modal-info">
+          <button class="close-button" type="button" onclick="closeModal()" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+          <div class="product-brand">${product.brand}</div>
+          <h2>${product.name}</h2>
+          <div class="rating">${stars(product.rating)}</div>
+          <p>${product.description}</p>
+          <p><strong>النوتات:</strong> ${product.notes}</p>
+          <div class="product-meta">
+            <span class="meta-chip"><i class="fa-solid fa-bottle-droplet"></i>${product.size}</span>
+            <span class="meta-chip"><i class="fa-solid fa-wand-magic-sparkles"></i>${product.mood}</span>
+            <span class="meta-chip available"><i class="fa-solid fa-check"></i>${product.stock}</span>
+          </div>
+          <div class="modal-price">${formatPrice(product.price)}</div>
+          <div style="display: grid; gap: 10px; margin-top: 18px;">
+            <button class="button primary" type="button" onclick="addToCart(${product.id}); closeModal();" style="width: 100%;">
+              <i class="fa-solid fa-bag-shopping"></i> إضافة للسلة
+            </button>
+            <button class="button ghost" type="button" onclick="sendProductInquiry(${product.id})" style="width: 100%; color: var(--ink); border-color: var(--line); background: var(--white);">
+              <i class="fa-brands fa-whatsapp"></i> اسأل عن العطر
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById("productModal").classList.add("active");
+      document.getElementById("pageOverlay").classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("productModal").classList.remove("active");
+      if (!document.getElementById("cartDrawer").classList.contains("active")) {
+        document.getElementById("pageOverlay").classList.remove("active");
+        document.body.style.overflow = "";
+      }
+    }
+
+    function addToCart(id) {
+      const product = products.find((item) => item.id === id);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+
+      updateCart();
+      saveCart();
+      showToast("تمت إضافة العطر للسلة");
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter((item) => item.id !== id);
+      updateCart();
+      saveCart();
+    }
+
+    function changeQuantity(id, amount) {
+      const item = cart.find((product) => product.id === id);
+      if (!item) return;
+      item.quantity += amount;
+      if (item.quantity <= 0) {
+        removeFromCart(id);
+      } else {
+        updateCart();
+        saveCart();
+      }
+    }
+
+    function updateCart() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = formatPrice(total);
+      document.getElementById("cartFoot").style.display = cart.length ? "block" : "none";
+
+      const cartItems = document.getElementById("cartItems");
+      if (!cart.length) {
+        cartItems.innerHTML = `
+          <div class="cart-empty">
+            <div>
+              <i class="fa-solid fa-bag-shopping" style="font-size: 2rem; margin-bottom: 10px;"></i>
+              <p>السلة فارغة حاليًا</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      cartItems.innerHTML = cart.map((item) => `
+        <div class="cart-item">
+          <img src="${getProductImage(item)}" alt="${item.name}" referrerpolicy="no-referrer" onerror="useProductFallback(this, ${item.id})">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${formatPrice(item.price)}</p>
+            <div class="qty-row">
+              <button type="button" onclick="changeQuantity(${item.id}, -1)" aria-label="تقليل الكمية">-</button>
+              <strong>${item.quantity}</strong>
+              <button type="button" onclick="changeQuantity(${item.id}, 1)" aria-label="زيادة الكمية">+</button>
+              <button class="remove" type="button" onclick="removeFromCart(${item.id})" aria-label="حذف المنتج"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(force) {
+      const drawer = document.getElementById("cartDrawer");
+      const overlay = document.getElementById("pageOverlay");
+      const shouldOpen = typeof force === "boolean" ? force : !drawer.classList.contains("active");
+      drawer.classList.toggle("active", shouldOpen);
+      overlay.classList.toggle("active", shouldOpen || document.getElementById("productModal").classList.contains("active"));
+      document.body.style.overflow = shouldOpen ? "hidden" : "";
+    }
+
+    function toggleMenu(force) {
+      const nav = document.getElementById("mobileNav");
+      const shouldOpen = typeof force === "boolean" ? force : !nav.classList.contains("active");
+      nav.classList.toggle("active", shouldOpen);
+    }
+
+    function closeAll() {
+      closeModal();
+      toggleCart(false);
+      toggleMenu(false);
+      document.getElementById("pageOverlay").classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    function checkout() {
+      if (!cart.length) {
+        showToast("السلة فارغة");
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      const lines = cart.map((item, index) => `${index + 1}. ${item.name} - الكمية: ${item.quantity} - ${formatPrice(item.price * item.quantity)}`);
+      const message = [
+        "طلب جديد من Abd Elmabouds",
+        "",
+        ...lines,
+        "",
+        `الإجمالي: ${formatPrice(total)}`,
+        "",
+        "من فضلك أكد التوفر وتفاصيل التوصيل."
+      ].join("\n");
+
+      window.open(`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    }
+
+    function sendProductInquiry(id) {
+      const product = products.find((item) => item.id === id);
+      if (!product) return;
+
+      const message = [
+        `مرحبًا، أريد الاستفسار عن ${product.name}`,
+        `السعر: ${formatPrice(product.price)}`,
+        `الحجم: ${product.size}`,
+        `التوفر: ${product.stock}`
+      ].join("\n");
+
+      window.open(`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeAll();
+    });
+  </script>
+</body>
+</html>
